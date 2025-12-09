@@ -22,11 +22,9 @@ class _LoginState extends State<Login> {
     // 1. Inisialisasi kedua Controller di sini
     emailCtrl = TextEditingController();
     passwordCtrl = TextEditingController();
-    // Bagian kode di bawah ini ('TextField', 'passwordCtrl.dispose', dll.)
-    // SALAH penempatannya dan telah dihapus dari initState.
   }
 
-  // Fungsi yang hilang (ditambahkan)
+  // Fungsi untuk menangani proses login
   void _login() async {
     // Simulasi proses loading
     setState(() {
