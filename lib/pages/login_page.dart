@@ -7,14 +7,14 @@ class Login extends StatefulWidget {
   State<Login> createState() => _LoginState();
 }
 
-// class _LoginState extends State<Login> {
-//   // Variabel yang hilang (dinyatakan di awal kelas State)
-//   bool _isloading = false;
-//   String? _eror; // Menggunakan ejaan yang sama dengan yang ada di body
+class _LoginState extends State<Login> {
+  // Variabel yang hilang (dinyatakan di awal kelas State)
+  bool _isloading = false;
+  String? _eror; // Menggunakan ejaan yang sama dengan yang ada di body
 
-//   // Variabel Controller
-//   late TextEditingController emailCtrl;
-//   late TextEditingController passwordCtrl;
+  // Variabel Controller
+  late TextEditingController emailCtrl;
+  late TextEditingController passwordCtrl;
 
 //   @override
 //   void initState() {
