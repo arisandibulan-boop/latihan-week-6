@@ -56,7 +56,8 @@ class _LoginState extends State<Login> {
   }
 
   @override
-  void dispose() { // Membersihkan kedua Controller di sini
+  void dispose() {
+    // Membersihkan kedua Controller di sini
     emailCtrl.dispose();
     passwordCtrl.dispose();
     super.dispose();
@@ -77,7 +78,9 @@ class _LoginState extends State<Login> {
               keyboardType: TextInputType.emailAddress,
             ),
 
-            const SizedBox(height: 8), // Jarak antara TextField Email dan Password
+            const SizedBox(
+              height: 8,
+            ), // Jarak antara TextField Email dan Password
             // TextField Password
             TextField(
               controller: passwordCtrl,
@@ -96,7 +99,7 @@ class _LoginState extends State<Login> {
             // Tombol Login
             ElevatedButton(
               onPressed: _isloading ? null : _login,
-              // Memperbaiki tampilan loading agar tidak terlihat aneh di dalam tombol
+              // Tampilkan indikator loading jika sedang memproses login
               child: _isloading
                   ? const SizedBox(
                       width: 20,
