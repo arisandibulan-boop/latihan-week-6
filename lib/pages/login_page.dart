@@ -77,9 +77,9 @@ class _LoginState extends State<Login> {
               keyboardType: TextInputType.emailAddress,
             ),
 
-            const SizedBox(height: 8), // Tambahkan spasi
+            const SizedBox(height: 8), // Jarak antara TextField Email dan Password
             // TextField Password
-            // 3. Memperbaiki sintaks TextField Password
+            // 
             TextField(
               controller: passwordCtrl,
               decoration: const InputDecoration(labelText: 'Password'),
