@@ -82,7 +82,7 @@ class _LoginState extends State<Login> {
             TextField(
               controller: passwordCtrl,
               decoration: const InputDecoration(labelText: 'Password'),
-              obscureText: true, // Dipindah ke dalam properti TextField
+              obscureText: true, // Sembunyikan teks untuk password
             ),
 
             const SizedBox(height: 16),
