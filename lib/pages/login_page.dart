@@ -57,7 +57,7 @@ class _LoginState extends State<Login> {
 
   @override
   void dispose() {
-    // 2. Memanggil dispose untuk kedua Controller di sini
+    // Membersihkan kedua Controller di sini
     emailCtrl.dispose();
     passwordCtrl.dispose();
     super.dispose();
