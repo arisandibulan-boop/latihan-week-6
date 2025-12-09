@@ -87,7 +87,7 @@ class _LoginState extends State<Login> {
 
             const SizedBox(height: 16),
 
-            // Tampilan Error (jika _eror tidak null)
+            // Tampilkan pesan error jika ada
             if (_eror != null) ...[
               Text(_eror!, style: const TextStyle(color: Colors.red)),
               const SizedBox(height: 8),
