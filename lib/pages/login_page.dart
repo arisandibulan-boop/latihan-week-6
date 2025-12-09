@@ -19,7 +19,7 @@ class _LoginState extends State<Login> {
   @override
   void initState() {
     super.initState();
-    // 1. Inisialisasi kedua Controller di sini
+    // Inisialisasi kedua Controller di sini
     emailCtrl = TextEditingController();
     passwordCtrl = TextEditingController();
   }
@@ -56,13 +56,10 @@ class _LoginState extends State<Login> {
   }
 
   @override
-  void dispose() {
-    // Membersihkan kedua Controller di sini
+  void dispose() { // Membersihkan kedua Controller di sini
     emailCtrl.dispose();
     passwordCtrl.dispose();
     super.dispose();
-    // Bagian kode 'passwordCtrl.dispose()' dan 'super.dispose()'
-    // dipindah dari initState ke sini, dan ditambahkan 'emailCtrl.dispose()'.
   }
 
   @override
