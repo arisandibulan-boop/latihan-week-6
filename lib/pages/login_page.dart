@@ -49,7 +49,9 @@ class _LoginState extends State<Login> {
       ScaffoldMessenger.of(context).showSnackBar(
         SnackBar(content: Text('Login Berhasil untuk ${emailCtrl.text}')),
       );
-      // Di sini seharusnya ada navigasi ke halaman berikutnya
+      // Reset form setelah login berhasil
+      emailCtrl.clear();
+      passwordCtrl.clear();
     });
   }
 
