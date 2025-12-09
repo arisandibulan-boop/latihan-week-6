@@ -12,7 +12,7 @@ class _LoginState extends State<Login> {
   bool _isloading = false;
   String? _eror; // Variabel untuk menyimpan pesan error
 
-  // Variabel Controller
+  // Tambahkan kedua Controller sebagai variabel anggota kelas
   late TextEditingController emailCtrl;
   late TextEditingController passwordCtrl;
 
