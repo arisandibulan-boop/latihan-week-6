@@ -35,7 +35,7 @@ class _LoginState extends State<Login> {
     // Simulasi proses login dengan delay
     await Future.delayed(const Duration(seconds: 2));
 
-    // Contoh sederhana validasi/error
+    // error handling sederhana
     if (emailCtrl.text == 'error@test.com') {
       setState(() {
         _eror = 'Email tidak ditemukan.';
