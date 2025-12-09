@@ -26,13 +26,13 @@ class _LoginState extends State<Login> {
 
   // Fungsi untuk menangani proses login
   void _login() async {
-    // Simulasi proses loading
+    // Mulai proses login
     setState(() {
       _isloading = true;
       _eror = null;
     });
 
-    // Simulasi penundaan (misalnya, menunggu respons API)
+    // Simulasi proses login dengan delay
     await Future.delayed(const Duration(seconds: 2));
 
     // Contoh sederhana validasi/error
