@@ -70,6 +70,8 @@ class _LoginState extends State<Login> {
       body: Padding(
         padding: const EdgeInsets.all(16.0),
         child: Column(
+          mainAxisAlignment: MainAxisAlignment.center,
+          crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
             // TextField Email
             TextField(
@@ -99,7 +101,6 @@ class _LoginState extends State<Login> {
             // Tombol Login
             ElevatedButton(
               onPressed: _isloading ? null : _login,
-              // Tampilkan indikator loading jika sedang memproses login
               child: _isloading
                   ? const SizedBox(
                       width: 20,
