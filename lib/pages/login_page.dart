@@ -20,18 +20,17 @@ class _MyLoginState extends State<MyLogin> {
   // }
 
   //Fungsi Private _showSnackBar
-  void _showSnackBar(String message, Color color) {
-    // Pastikan widget masih terpasang di tree sebelum menampilkan SnackBar
-    if (mounted) {
-      ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(
-          content: Text(message),
-          backgroundColor: color,
-          duration: const Duration(seconds: 2),
-        ),
-      );
-    }
-  }
+  // void _showSnackBar(String message, Color color) {
+  //   if (mounted) {
+  //     ScaffoldMessenger.of(context).showSnackBar(
+  //       SnackBar(
+  //         content: Text(message),
+  //         backgroundColor: color,
+  //         duration: const Duration(seconds: 2),
+  //       ),
+  //     );
+  //   }
+  // }
 
   // Implementasi fungsi login
   void _login() {
