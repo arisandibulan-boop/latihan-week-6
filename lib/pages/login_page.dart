@@ -11,13 +11,13 @@ class _MyLoginState extends State<MyLogin> {
   final emailCtrl = TextEditingController();
   final passCtrl = TextEditingController();
 
-  @override
-  // Dispose controllers saat widget dihapus
-  void dispose() {
-    emailCtrl.dispose();
-    passCtrl.dispose();
-    super.dispose();
-  }
+  // @override
+  // // Dispose controllers saat widget dihapus
+  // void dispose() {
+  //   emailCtrl.dispose();
+  //   passCtrl.dispose();
+  //   super.dispose();
+  // }
 
   //Fungsi Private _showSnackBar
   void _showSnackBar(String message, Color color) {
