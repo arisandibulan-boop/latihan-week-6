@@ -39,7 +39,7 @@ class _MyLoginState extends State<MyLogin> {
     // final String password = passCtrl.text;
 
     // Validasi input sederhana
-    if (email.isEmpty || password.isEmpty) {
+    // if (email.isEmpty || password.isEmpty) {
       // Mengganti print() dengan _showSnackBar untuk feedback UI
       // print("Email dan Password tidak boleh kosong.");
       _showSnackBar("Email dan Password tidak boleh kosong.", Colors.red);
