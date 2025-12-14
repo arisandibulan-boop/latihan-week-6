@@ -16,10 +16,9 @@ class MyApp extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return MaterialApp(
-      title: 'Latihan Firebase',
+      title: 'Yehezkiel Arisandi Bulan',
       theme: ThemeData(primarySwatch: Colors.blue),
-
-      home: const Text('Hello Firebase!'),
+      home: const Text('Latihan Firebase'),
     );
   }
 }
