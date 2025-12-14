@@ -35,8 +35,8 @@ class _MyLoginState extends State<MyLogin> {
   // // Implementasi fungsi login
   // void _login() {
     // Ambil nilai dari TextEditingController
-    final String email = emailCtrl.text.trim();
-    final String password = passCtrl.text;
+    // final String email = emailCtrl.text.trim();
+    // final String password = passCtrl.text;
 
     // Validasi input sederhana
     if (email.isEmpty || password.isEmpty) {
