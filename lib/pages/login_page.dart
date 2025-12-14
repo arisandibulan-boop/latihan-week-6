@@ -42,7 +42,7 @@ class _MyLoginState extends State<MyLogin> {
     // if (email.isEmpty || password.isEmpty) {
       // Mengganti print() dengan _showSnackBar untuk feedback UI
       // print("Email dan Password tidak boleh kosong.");
-      _showSnackBar("Email dan Password tidak boleh kosong.", Colors.red);
+      // _showSnackBar("Email dan Password tidak boleh kosong.", Colors.red);
 
     } else {
       debugPrint("Mencoba login dengan:"); 
