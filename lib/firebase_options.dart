@@ -3,6 +3,7 @@ import 'package:flutter/foundation.dart'
     show TargetPlatform, defaultTargetPlatform, kIsWeb;
 
 class DefaultFirebaseOptions {
+  // Kelas untuk mengelola konfigurasi Firebase
   static FirebaseOptions get currentPlatform {
     if (kIsWeb) {
       return web;
@@ -23,6 +24,7 @@ class DefaultFirebaseOptions {
     }
   }
 
+  // Konfigurasi untuk platform Android
   static const FirebaseOptions android = FirebaseOptions(
     apiKey: 'AIzaSyDtRlX55IZKQ5hc3Yzdz9W2VO2Sw8Uc_LM',
     appId: '1:532912094954:android:cb0830397e920245bfa193',
@@ -30,7 +32,7 @@ class DefaultFirebaseOptions {
     projectId: 'myprojectfirebase-a4a36',
     storageBucket: 'myprojectfirebase-a4a36.firebasestorage.app',
   );
-
+  // Konfigurasi untuk platform Web
   static const FirebaseOptions web = FirebaseOptions(
     apiKey: 'AIzaSyCV8RPbk1bqWW4v6mg4skMZsv6PP52mxo4',
     appId: '1:532912094954:web:68e702f1e91ba428bfa193',
@@ -40,5 +42,4 @@ class DefaultFirebaseOptions {
     storageBucket: 'myprojectfirebase-a4a36.firebasestorage.app',
     measurementId: 'G-8LBD6P2Y5B',
   );
-
 }

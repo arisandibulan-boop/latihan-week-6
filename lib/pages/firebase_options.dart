@@ -2,11 +2,12 @@ import 'package:firebase_core/firebase_core.dart' show FirebaseOptions;
 import 'package:flutter/foundation.dart'
     show TargetPlatform, defaultTargetPlatform, kIsWeb;
 
-class DefaultFirebaseOptions {
+class DefaultFirebaseOptions { // Kelas untuk mengelola konfigurasi Firebase
   static FirebaseOptions get currentPlatform {
     if (kIsWeb) {
       return web;
     }
+    // Menambahkan konfigurasi untuk platform Android
     switch (defaultTargetPlatform) {
       case TargetPlatform.android:
         return android;
