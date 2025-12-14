@@ -52,8 +52,8 @@ class _MyLoginState extends State<MyLogin> {
       _showSnackBar("Login berhasil! Email: $email", Colors.green);
       // Lanjutkan dengan logika autentikasi Firebase di sini
       
-    }
-  }
+  //   }
+  // }
 
   // Implementasi build method (Contoh Sederhana)
   @override
