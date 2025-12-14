@@ -1,119 +1,92 @@
 import 'package:flutter/material.dart';
 
-class Login extends StatefulWidget {
-  const Login({super.key});
+class MyLogin extends StatefulWidget {
+  const MyLogin({super.key});
 
   @override
-  State<Login> createState() => _LoginState();
+  State<MyLogin> createState() => _MyLoginState();
 }
 
-class _LoginState extends State<Login> {
-  // buat kelas login State)
-  bool _isloading = false;
-  String? _eror; // Variabel untuk menyimpan pesan error
-
-  // Tambahkan kedua Controller sebagai variabel anggota kelas
-  late TextEditingController emailCtrl;
-  late TextEditingController passwordCtrl;
+class _MyLoginState extends State<MyLogin> {
+  final emailCtrl = TextEditingController();
+  final passCtrl = TextEditingController();
 
   @override
-  void initState() {
-    super.initState();
-    // Inisialisasi kedua Controller di sini
-    emailCtrl = TextEditingController();
-    passwordCtrl = TextEditingController();
-  }
-
-  // Fungsi untuk menangani proses login
-  void _login() async {
-    // Mulai proses login
-    setState(() {
-      _isloading = true;
-      _eror = null;
-    });
-
-    // Simulasi proses login dengan delay
-    await Future.delayed(const Duration(seconds: 2));
-
-    // error handling sederhana
-    if (emailCtrl.text == 'error@test.com') {
-      setState(() {
-        _eror = 'Email tidak ditemukan.';
-        _isloading = false;
-      });
-      return;
-    }
-
-    setState(() {
-      _isloading = false;
-      ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(content: Text('Login Berhasil untuk ${emailCtrl.text}')),
-      );
-      // Reset form setelah login berhasil
-      emailCtrl.clear();
-      passwordCtrl.clear();
-    });
-  }
-
-  @override
+  // Dispose controllers saat widget dihapus
   void dispose() {
-    // Membersihkan kedua Controller di sini
     emailCtrl.dispose();
-    passwordCtrl.dispose();
+    passCtrl.dispose();
     super.dispose();
   }
 
+  //Fungsi Private _showSnackBar
+  void _showSnackBar(String message, Color color) {
+    // Pastikan widget masih terpasang di tree sebelum menampilkan SnackBar
+    if (mounted) {
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(
+          content: Text(message),
+          backgroundColor: color,
+          duration: const Duration(seconds: 2),
+        ),
+      );
+    }
+  }
+
+  // Implementasi fungsi login
+  void _login() {
+    // Ambil nilai dari TextEditingController
+    final String email = emailCtrl.text.trim();
+    final String password = passCtrl.text;
+
+    // Validasi input sederhana
+    if (email.isEmpty || password.isEmpty) {
+      // Mengganti print() dengan _showSnackBar untuk feedback UI
+      // print("Email dan Password tidak boleh kosong.");
+      _showSnackBar("Email dan Password tidak boleh kosong.", Colors.red);
+
+    } else {
+      debugPrint("Mencoba login dengan:"); 
+      debugPrint("Email: $email");
+      // print("Login berhasil! Email: $email");
+
+      _showSnackBar("Login berhasil! Email: $email", Colors.green);
+      // Lanjutkan dengan logika autentikasi Firebase di sini
+      
+    }
+  }
+
+  // Implementasi build method (Contoh Sederhana)
   @override
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(title: const Text('Halaman Login')),
-      body: Padding(
-        padding: const EdgeInsets.all(16.0),
-        child: Column(
-          mainAxisAlignment: MainAxisAlignment.center,
-          crossAxisAlignment: CrossAxisAlignment.stretch,
-          children: [
-            // TextField Email
-            TextField(
-              controller: emailCtrl,
-              decoration: const InputDecoration(labelText: 'Email'),
-              keyboardType: TextInputType.emailAddress,
+      body: Builder(
+        builder: (BuildContext innerContext) {
+          return Padding(
+            padding: const EdgeInsets.all(16.0),
+            child: Column(
+              children: <Widget>[
+                TextField(
+                  controller: emailCtrl,
+                  decoration: const InputDecoration(labelText: 'Email'),
+                  keyboardType: TextInputType.emailAddress,
+                ),
+                TextField(
+                  controller: passCtrl,
+                  decoration: const InputDecoration(labelText: 'Password'),
+                  obscureText: true,
+                ),
+                const SizedBox(height: 20),
+                ElevatedButton(
+                  // Panggil fungsi _login saat tombol ditekan
+                  onPressed: _login,
+                  child: const Text('Login'),
+                ),
+              ],
             ),
-
-            const SizedBox(
-              height: 8,
-            ), // Jarak antara TextField Email dan Password
-            // TextField Password
-            TextField(
-              controller: passwordCtrl,
-              decoration: const InputDecoration(labelText: 'Password'),
-              obscureText: true, // Sembunyikan teks untuk password
-            ),
-
-            const SizedBox(height: 16),
-
-            // Tampilkan pesan error jika ada
-            if (_eror != null) ...[
-              Text(_eror!, style: const TextStyle(color: Colors.red)),
-              const SizedBox(height: 8),
-            ],
-
-            // Tombol Login
-            ElevatedButton(
-              onPressed: _isloading ? null : _login,
-              child: _isloading
-                  ? const SizedBox(
-                      width: 20,
-                      height: 20,
-                      child: CircularProgressIndicator(
-                        strokeWidth: 2,
-                        color: Colors.white,
-                      ),
-                    )
-                  : const Text('Login'),
-            ),
-          ],
-        ),
+          );
+        },
       ),
     );
   }
