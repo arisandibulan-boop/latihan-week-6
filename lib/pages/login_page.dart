@@ -44,10 +44,10 @@ class _MyLoginState extends State<MyLogin> {
       // print("Email dan Password tidak boleh kosong.");
       // _showSnackBar("Email dan Password tidak boleh kosong.", Colors.red);
 
-    } else {
-      debugPrint("Mencoba login dengan:"); 
-      debugPrint("Email: $email");
-      // print("Login berhasil! Email: $email");
+    // } else {
+    //   debugPrint("Mencoba login dengan:"); 
+    //   debugPrint("Email: $email");
+    //   // print("Login berhasil! Email: $email");
 
       _showSnackBar("Login berhasil! Email: $email", Colors.green);
       // Lanjutkan dengan logika autentikasi Firebase di sini
